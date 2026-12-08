@@ -1,0 +1,93 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build · Xcode ${{ matrix.xcode }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            xcode: "16"
+            note: "iOS 18 SDK — material fallback path"
+          - runner: macos-15
+            xcode: "26"
+            note: "iOS 26 SDK — native Liquid Glass path"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List installed Xcodes
+        run: ls -1 /Applications | grep -i xcode || true
+
+      - name: Select Xcode ${{ matrix.xcode }}
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ matrix.xcode }}
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          echo "iOS SDK: $(xcrun --sdk iphonesimulator --show-sdk-version)"
+
+      - name: Build (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project VocalCoach.xcodeproj \
+            -scheme VocalCoach \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Verify localized resources in the bundle
+        run: |
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/VocalCoach.app"
+          test -d "$APP" || { echo "app bundle missing"; exit 1; }
+          ls -1 "$APP" | grep '\.lproj$' || { echo "no localized bundles found"; exit 1; }
+          for lang in ar en de; do
+            test -f "$APP/$lang.lproj/InfoPlist.strings" || { echo "missing $lang.lproj/InfoPlist.strings"; exit 1; }
+            echo "ok: $lang.lproj/InfoPlist.strings"
+          done
+          test -f "$APP/PrivacyInfo.xcprivacy" || { echo "missing PrivacyInfo.xcprivacy"; exit 1; }
+          echo "ok: PrivacyInfo.xcprivacy"
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: VocalCoach-xcode${{ matrix.xcode }}
+          path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/VocalCoach.app
+          if-no-files-found: error
+
+  localization:
+    name: Localization parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check every key exists in every language
+        run: python scripts/check_localization.py

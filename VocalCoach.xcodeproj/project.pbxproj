@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000000000000000000001 /* CoachController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* CoachController.swift */; };
+		B00000000000000000000002 /* VocalCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* VocalCoachApp.swift */; };
+		B00000000000000000000003 /* AudioAnalyzerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* AudioAnalyzerEngine.swift */; };
+		B00000000000000000000004 /* RealtimeDSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000004 /* RealtimeDSP.swift */; };
+		B00000000000000000000005 /* SessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000005 /* SessionRecorder.swift */; };
+		B00000000000000000000006 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000006 /* SessionStore.swift */; };
+		B00000000000000000000007 /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000007 /* LocalizationManager.swift */; };
+		B00000000000000000000008 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000008 /* Strings.swift */; };
+		B00000000000000000000009 /* AnalysisModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000009 /* AnalysisModels.swift */; };
+		B0000000000000000000000A /* VocalEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000A /* VocalEvent.swift */; };
+		B0000000000000000000000B /* VocalEventPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000B /* VocalEventPresentation.swift */; };
+		B0000000000000000000000C /* VocalSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000C /* VocalSession.swift */; };
+		B0000000000000000000000D /* LiquidGlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000D /* LiquidGlassTheme.swift */; };
+		B0000000000000000000000E /* GlassComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000E /* GlassComponents.swift */; };
+		B0000000000000000000000F /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000F /* Formatting.swift */; };
+		B00000000000000000000010 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000010 /* HistoryView.swift */; };
+		B00000000000000000000011 /* LiveCoachingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000011 /* LiveCoachingView.swift */; };
+		B00000000000000000000012 /* PitchContourView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* PitchContourView.swift */; };
+		B00000000000000000000013 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000013 /* RootView.swift */; };
+		B00000000000000000000014 /* SessionReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* SessionReviewView.swift */; };
+		B00000000000000000000015 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000015 /* SettingsView.swift */; };
+		B00000000000000000000016 /* WaveformScrubber.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000016 /* WaveformScrubber.swift */; };
+		B00000000000000000000017 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = G00000000000000000000001 /* InfoPlist.strings */; };
+		B0000000000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000018 /* Assets.xcassets */; };
+		B0000000000000000000001B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000001D /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F00000000000000000000001 /* CoachController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachController.swift; sourceTree = "<group>"; };
+		F00000000000000000000002 /* VocalCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocalCoachApp.swift; sourceTree = "<group>"; };
+		F00000000000000000000003 /* AudioAnalyzerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioAnalyzerEngine.swift; sourceTree = "<group>"; };
+		F00000000000000000000004 /* RealtimeDSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeDSP.swift; sourceTree = "<group>"; };
+		F00000000000000000000005 /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecorder.swift; sourceTree = "<group>"; };
+		F00000000000000000000006 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		F00000000000000000000007 /* LocalizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationManager.swift; sourceTree = "<group>"; };
+		F00000000000000000000008 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		F00000000000000000000009 /* AnalysisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisModels.swift; sourceTree = "<group>"; };
+		F0000000000000000000000A /* VocalEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocalEvent.swift; sourceTree = "<group>"; };
+		F0000000000000000000000B /* VocalEventPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocalEventPresentation.swift; sourceTree = "<group>"; };
+		F0000000000000000000000C /* VocalSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocalSession.swift; sourceTree = "<group>"; };
+		F0000000000000000000000D /* LiquidGlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassTheme.swift; sourceTree = "<group>"; };
+		F0000000000000000000000E /* GlassComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassComponents.swift; sourceTree = "<group>"; };
+		F0000000000000000000000F /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		F00000000000000000000010 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		F00000000000000000000011 /* LiveCoachingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCoachingView.swift; sourceTree = "<group>"; };
+		F00000000000000000000012 /* PitchContourView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchContourView.swift; sourceTree = "<group>"; };
+		F00000000000000000000013 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F00000000000000000000014 /* SessionReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionReviewView.swift; sourceTree = "<group>"; };
+		F00000000000000000000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F00000000000000000000016 /* WaveformScrubber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformScrubber.swift; sourceTree = "<group>"; };
+		F00000000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F0000000000000000000001A /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F0000000000000000000001B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F0000000000000000000001C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F00000000000000000000019 /* VocalCoach.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VocalCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0000000000000000000001D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		P00000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000000000000000000004 /* VocalCoach */ = {
+			isa = PBXGroup;
+			children = (
+				G00000000000000000000005 /* App */,
+				G00000000000000000000006 /* Theme */,
+				G00000000000000000000007 /* Localization */,
+				G00000000000000000000008 /* AudioEngine */,
+				G00000000000000000000009 /* Models */,
+				G0000000000000000000000A /* Views */,
+				G0000000000000000000000C /* Resources */,
+				G0000000000000000000000D /* Products */,
+			);
+			name = VocalCoach;
+			path = VocalCoach;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000005 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000001 /* CoachController.swift */,
+				F00000000000000000000002 /* VocalCoachApp.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000006 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000000D /* LiquidGlassTheme.swift */,
+			);
+			name = Theme;
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000007 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000007 /* LocalizationManager.swift */,
+				F00000000000000000000008 /* Strings.swift */,
+			);
+			name = Localization;
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000008 /* AudioEngine */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000003 /* AudioAnalyzerEngine.swift */,
+				F00000000000000000000004 /* RealtimeDSP.swift */,
+				F00000000000000000000005 /* SessionRecorder.swift */,
+				F00000000000000000000006 /* SessionStore.swift */,
+			);
+			name = AudioEngine;
+			path = AudioEngine;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000009 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000009 /* AnalysisModels.swift */,
+				F0000000000000000000000A /* VocalEvent.swift */,
+				F0000000000000000000000B /* VocalEventPresentation.swift */,
+				F0000000000000000000000C /* VocalSession.swift */,
+			);
+			name = Models;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G0000000000000000000000A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000000F /* Formatting.swift */,
+				F00000000000000000000010 /* HistoryView.swift */,
+				F00000000000000000000011 /* LiveCoachingView.swift */,
+				F00000000000000000000012 /* PitchContourView.swift */,
+				F00000000000000000000013 /* RootView.swift */,
+				F00000000000000000000014 /* SessionReviewView.swift */,
+				F00000000000000000000015 /* SettingsView.swift */,
+				F00000000000000000000016 /* WaveformScrubber.swift */,
+				G0000000000000000000000B /* Components */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G0000000000000000000000B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000000E /* GlassComponents.swift */,
+			);
+			name = Components;
+			path = Components;
+			sourceTree = "<group>";
+		};
+		G0000000000000000000000C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000018 /* Assets.xcassets */,
+				F00000000000000000000017 /* Info.plist */,
+				F0000000000000000000001D /* PrivacyInfo.xcprivacy */,
+				G00000000000000000000001 /* InfoPlist.strings */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000001 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F0000000000000000000001A /* ar */,
+				F0000000000000000000001B /* en */,
+				F0000000000000000000001C /* de */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		G0000000000000000000000D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000019 /* VocalCoach.app */,
+			);
+			name = Products;
+			path = Products;
+			sourceTree = "<group>";
+		};
+
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T00000000000000000000001 /* VocalCoach */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L00000000000000000000002 /* Build configuration list for PBXNativeTarget "VocalCoach" */;
+			buildPhases = (
+				P00000000000000000000001 /* Sources */,
+				P00000000000000000000002 /* Frameworks */,
+				P00000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VocalCoach;
+			productName = VocalCoach;
+			productReference = F00000000000000000000019 /* VocalCoach.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					T00000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = L00000000000000000000001 /* Build configuration list for PBXProject "VocalCoach" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ar,
+				en,
+				de,
+				Base,
+			);
+			mainGroup = G00000000000000000000004;
+			productRefGroup = G0000000000000000000000D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T00000000000000000000001 /* VocalCoach */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		P00000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000000000000000000001A /* Assets.xcassets in Resources */,
+				B00000000000000000000017 /* InfoPlist.strings in Resources */,
+				B0000000000000000000001B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		P00000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000001 /* CoachController.swift in Sources */,
+				B00000000000000000000002 /* VocalCoachApp.swift in Sources */,
+				B00000000000000000000003 /* AudioAnalyzerEngine.swift in Sources */,
+				B00000000000000000000004 /* RealtimeDSP.swift in Sources */,
+				B00000000000000000000005 /* SessionRecorder.swift in Sources */,
+				B00000000000000000000006 /* SessionStore.swift in Sources */,
+				B00000000000000000000007 /* LocalizationManager.swift in Sources */,
+				B00000000000000000000008 /* Strings.swift in Sources */,
+				B00000000000000000000009 /* AnalysisModels.swift in Sources */,
+				B0000000000000000000000A /* VocalEvent.swift in Sources */,
+				B0000000000000000000000B /* VocalEventPresentation.swift in Sources */,
+				B0000000000000000000000C /* VocalSession.swift in Sources */,
+				B0000000000000000000000D /* LiquidGlassTheme.swift in Sources */,
+				B0000000000000000000000E /* GlassComponents.swift in Sources */,
+				B0000000000000000000000F /* Formatting.swift in Sources */,
+				B00000000000000000000010 /* HistoryView.swift in Sources */,
+				B00000000000000000000011 /* LiveCoachingView.swift in Sources */,
+				B00000000000000000000012 /* PitchContourView.swift in Sources */,
+				B00000000000000000000013 /* RootView.swift in Sources */,
+				B00000000000000000000014 /* SessionReviewView.swift in Sources */,
+				B00000000000000000000015 /* SettingsView.swift in Sources */,
+				B00000000000000000000016 /* WaveformScrubber.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		C00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VocalCoach/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vocalcoach.performance;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VocalCoach/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vocalcoach.performance;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L00000000000000000000001 /* Build configuration list for PBXProject "VocalCoach" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000001 /* Debug */,
+				C00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L00000000000000000000002 /* Build configuration list for PBXNativeTarget "VocalCoach" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000003 /* Debug */,
+				C00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D00000000000000000000001 /* Project object */;
+}

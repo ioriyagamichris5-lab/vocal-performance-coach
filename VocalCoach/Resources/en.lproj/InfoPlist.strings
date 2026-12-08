@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Vocal Performance Coach";
+"NSMicrophoneUsageDescription" = "The app uses the microphone locally to analyze pitch, pace, and vocal strain while recording.";
