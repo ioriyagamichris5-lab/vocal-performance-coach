@@ -43,7 +43,12 @@ final class SpectralTiltAnalyzer {
         self.log2n = vDSP_Length(UInt32(fftSize.trailingZeroBitCount))
         self.fftSetup = vDSP_create_fftsetup(log2n, FFTRadix(kFFTRadix2))!
         var window = [Float](repeating: 0, count: fftSize)
+#if compiler(>=6.2)
+        // The iOS 26 SDK changed the flag parameter of `vDSP_hann_window` to Int32.
+        vDSP_hann_window(&window, vDSP_Length(fftSize), Int32(vDSP_HANN_DENORM))
+#else
         vDSP_hann_window(&window, vDSP_Length(fftSize), vDSP_HANN_DENORM)
+#endif
         self.hannWindow = window
         self.windowedInput = [Float](repeating: 0, count: fftSize)
         self.complexInput = [DSPComplex](
@@ -580,8 +585,9 @@ final class RealtimeVocalAnalyzer {
         pendingEvents.removeAll(keepingCapacity: true)
 
         guard let timestamp = latestTimestamp else { return [] }
-        guard let lastActivityTime, timestamp - lastActivityTime > 0.35 else { return [] }
-        recordBreathPause(start: lastActivityTime, end: timestamp)
+        guard let activityTime = lastActivityTime,
+              timestamp - activityTime > 0.35 else { return [] }
+        recordBreathPause(start: activityTime, end: timestamp)
         lastActivityTime = timestamp
 
         let emittedEvents = pendingEvents

@@ -26,8 +26,9 @@ struct WaveformScrubber: View {
                     .gesture(
                         DragGesture(minimumDistance: 0)
                             .onChanged { value in
-                                guard size.width > 0 else { return }
-                                let ratio = min(max(value.location.x / size.width, 0), 1)
+                                let width = geometry.size.width
+                                guard width > 0 else { return }
+                                let ratio = min(max(value.location.x / width, 0), 1)
                                 onSeek(ratio * duration)
                             }
                     )
@@ -143,7 +144,8 @@ struct WaveformScrubber: View {
         maximumAmplitude: Float,
         playheadX: CGFloat
     ) {
-        let horizontalStep = max(1, Int(samples.count / max(size.width, 1)))
+        let pixelWidth = max(1, Int(size.width))
+        let horizontalStep = max(1, samples.count / pixelWidth)
         var index = 0
 
         while index < samples.count {

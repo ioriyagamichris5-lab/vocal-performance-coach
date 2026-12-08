@@ -415,8 +415,9 @@ final class AudioAnalyzerEngine: @unchecked Sendable {
                 destination[frame] = sum / Float(channelCount)
             }
         } else {
-            var audioBufferList = buffer.audioBufferList
-            let buffers = UnsafeMutableAudioBufferListPointer(&audioBufferList)
+            // `mutableAudioBufferList` is available on every supported SDK, while
+            // `audioBufferList` changed its type in the iOS 26 SDK.
+            let buffers = buffer.mutableAudioBufferList
             guard let rawData = buffers[0].mData else { return nil }
             let channelCount = Int(buffer.format.channelCount)
 
