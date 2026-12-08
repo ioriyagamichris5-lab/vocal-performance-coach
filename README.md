@@ -86,6 +86,36 @@ xcodebuild -project VocalCoach.xcodeproj -scheme VocalCoach \
   -sdk iphonesimulator -configuration Debug build
 ```
 
+## Installing without an Apple Developer account
+
+CI produces an **unsigned arm64 device IPA** that can be run through
+[LiveContainer](https://github.com/LiveContainer/LiveContainer), which re-signs
+guest apps on-device with its own certificate. This needs no provisioning
+profile and no paid developer membership.
+
+Download: [VocalCoach-unsigned.ipa](https://github.com/ioriyagamichris5-lab/vocal-performance-coach/releases/download/v1.0.0/VocalCoach-unsigned.ipa)
+
+1. Download the IPA on the iPhone and save it to **Files → On My iPhone** (or
+   iCloud Drive).
+2. Open LiveContainer and tap **+** in the top-right of the Apps tab, then pick
+   the IPA from Files.
+3. Tap the installed app to launch it.
+
+On iOS 26 and newer, LiveContainer requires JIT-less mode. In LiveContainer go
+to **Settings → Import Certificate from AltStore/SideStore**, then run
+**JIT-Less Mode Diagnose → Test JIT-Less Mode** until it passes.
+
+Two LiveContainer caveats for this app:
+
+- The microphone permission prompt is shown under **LiveContainer's** name,
+  because the guest app shares the host's privacy permissions. LiveContainer's
+  own manifest declares `NSMicrophoneUsageDescription`, so recording works.
+- Guest app permissions are global across everything installed in LiveContainer,
+  and guest containers are not isolated from each other.
+
+The app uses no app extensions, push notifications, App Groups, or iCloud, so
+nothing in it depends on entitlements that LiveContainer cannot pass through.
+
 ## Continuous integration
 
 `.github/workflows/ios-build.yml` builds the app on every push with two
@@ -95,12 +125,15 @@ toolchains so both rendering paths stay working:
 | --- | --- | --- | --- |
 | `Build · Xcode 16` | Swift 6.1.2 | iOS 18.5 | `.ultraThinMaterial` fallback |
 | `Build · Xcode 26` | Swift 6.2.4 | iOS 26.2 | native `glassEffect` / `GlassEffectContainer` |
+| `Unsigned device IPA` | Swift 6.2.4 | iOS 26.2 | arm64 Release build for LiveContainer |
 
-Each job compiles for the iOS Simulator without code signing, asserts that
-`ar.lproj`, `en.lproj` and `de.lproj` plus `PrivacyInfo.xcprivacy` made it into
-the bundle, and uploads the `.app` as a build artifact. A third job runs
-`scripts/check_localization.py`, which fails if any `Strings.Key` is missing
-from one of the three languages.
+Each build job compiles without code signing, asserts that `ar.lproj`,
+`en.lproj` and `de.lproj` plus `PrivacyInfo.xcprivacy` made it into the
+bundle, and uploads the result as an artifact. The IPA job additionally
+verifies that the Mach-O is `arm64`, strips the (empty) `_CodeSignature`
+folder and repackages the bundle as `Payload/VocalCoach.app`. A separate job
+runs `scripts/check_localization.py`, which fails if any `Strings.Key` is
+missing from one of the three languages.
 
 Run the localization check locally with:
 
