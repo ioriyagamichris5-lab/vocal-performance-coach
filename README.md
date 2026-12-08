@@ -124,16 +124,21 @@ toolchains so both rendering paths stay working:
 | Job | Toolchain | SDK | Code path |
 | --- | --- | --- | --- |
 | `Build · Xcode 16` | Swift 6.1.2 | iOS 18.5 | `.ultraThinMaterial` fallback |
-| `Build · Xcode 26` | Swift 6.2.4 | iOS 26.2 | native `glassEffect` / `GlassEffectContainer` |
-| `Unsigned device IPA` | Swift 6.2.4 | iOS 26.2 | arm64 Release build for LiveContainer |
+| `Build · Xcode 26` | Swift 6.2.4 | iOS 26.2 | native `glassEffect` / `GlassEffectContainer` + unsigned arm64 device IPA |
 
 Each build job compiles without code signing, asserts that `ar.lproj`,
 `en.lproj` and `de.lproj` plus `PrivacyInfo.xcprivacy` made it into the
-bundle, and uploads the result as an artifact. The IPA job additionally
-verifies that the Mach-O is `arm64`, strips the (empty) `_CodeSignature`
-folder and repackages the bundle as `Payload/VocalCoach.app`. A separate job
-runs `scripts/check_localization.py`, which fails if any `Strings.Key` is
-missing from one of the three languages.
+bundle, and uploads the result as an artifact. The Xcode 26 job additionally
+produces the device IPA: it verifies that the Mach-O is `arm64`, strips the
+(empty) `_CodeSignature` folder and repackages the bundle as
+`Payload/VocalCoach.app`. A separate job runs `scripts/check_localization.py`,
+which fails if any `Strings.Key` is missing from one of the three languages.
+
+The IPA is built inside the Xcode 26 matrix job on purpose. GitHub's hosted
+macOS pool is small, and running a third concurrent macOS job made one of
+them regularly fail with *"The job was not acquired by Runner of type hosted
+even after multiple attempts"*. Two concurrent macOS jobs stay within
+capacity.
 
 Run the localization check locally with:
 

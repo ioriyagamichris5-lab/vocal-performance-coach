@@ -20,9 +20,11 @@ jobs:
         include:
           - runner: macos-15
             xcode: "16"
+            device: false
             note: "iOS 18 SDK — material fallback path"
           - runner: macos-15
             xcode: "26"
+            device: true
             note: "iOS 26 SDK — native Liquid Glass path"
 
     steps:
@@ -77,26 +79,12 @@ jobs:
           path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/VocalCoach.app
           if-no-files-found: error
 
-  ipa:
-    name: Unsigned device IPA
-    runs-on: macos-15
-    timeout-minutes: 30
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: "26"
-
-      - name: Toolchain
-        run: |
-          xcodebuild -version
-          echo "iOS SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
-
+      # The unsigned device IPA is produced by the same job as the Xcode 26
+      # simulator build. Keeping it in a separate job meant three macOS jobs
+      # competed for GitHub's limited hosted macOS pool, and the third one
+      # regularly failed to acquire a runner.
       - name: Build (arm64 device, no signing)
+        if: matrix.device
         run: |
           set -o pipefail
           xcodebuild \
@@ -112,23 +100,21 @@ jobs:
             CODE_SIGN_ENTITLEMENTS="" \
             build 2>&1 | tee "$RUNNER_TEMP/build-device.log"
 
-      - name: Verify the device bundle
+      - name: Verify and package the unsigned IPA
+        if: matrix.device
         run: |
           APP="$RUNNER_TEMP/DerivedDataDevice/Build/Products/Release-iphoneos/VocalCoach.app"
           test -d "$APP" || { echo "device app bundle missing"; exit 1; }
           echo "architecture: $(lipo -archs "$APP/VocalCoach")"
           lipo -archs "$APP/VocalCoach" | grep -qx arm64 || { echo "expected an arm64 device binary"; exit 1; }
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
           for lang in ar en de; do
             test -f "$APP/$lang.lproj/InfoPlist.strings" || { echo "missing $lang.lproj/InfoPlist.strings"; exit 1; }
           done
           echo "ok: arm64 device bundle with all localizations"
 
-      - name: Package the unsigned IPA
-        run: |
-          APP="$RUNNER_TEMP/DerivedDataDevice/Build/Products/Release-iphoneos/VocalCoach.app"
           STAGE="$RUNNER_TEMP/ipa"
           rm -rf "$STAGE"
           mkdir -p "$STAGE/Payload"
@@ -143,6 +129,7 @@ jobs:
           echo "created $(du -h "$RUNNER_TEMP/VocalCoach-unsigned.ipa" | cut -f1) IPA"
 
       - name: Upload the IPA
+        if: matrix.device
         uses: actions/upload-artifact@v7
         with:
           name: VocalCoach-unsigned-ipa
