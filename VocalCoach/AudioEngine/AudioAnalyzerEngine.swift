@@ -1,6 +1,7 @@
 import AVFAudio
 import AVFoundation
 import Foundation
+import OSLog
 
 enum AudioAnalyzerError: Error {
     case inputUnavailable
@@ -387,71 +388,43 @@ final class AudioAnalyzerEngine: @unchecked Sendable {
             return nil
         }
 
+        let channelCount = Int(buffer.format.channelCount)
+        // For a deinterleaved buffer the samples of one channel are contiguous
+        // (`stride == 1`). For an interleaved buffer the frames of one channel
+        // are `stride` samples apart, so every frame has to be scaled by it.
+        let stride = buffer.stride
+
         if let channels = buffer.floatChannelData {
-            let channelCount = Int(buffer.format.channelCount)
             for frame in 0..<frameCount {
                 var sum: Float = 0
                 for channel in 0..<channelCount {
-                    sum += channels[channel][frame]
+                    sum += channels[channel][frame * stride]
                 }
                 destination[frame] = sum / Float(channelCount)
             }
         } else if let channels = buffer.int16ChannelData {
-            let channelCount = Int(buffer.format.channelCount)
             for frame in 0..<frameCount {
                 var sum: Float = 0
                 for channel in 0..<channelCount {
-                    sum += Float(channels[channel][frame]) / Float(Int16.max)
+                    sum += Float(channels[channel][frame * stride]) / Float(Int16.max)
                 }
                 destination[frame] = sum / Float(channelCount)
             }
         } else if let channels = buffer.int32ChannelData {
-            let channelCount = Int(buffer.format.channelCount)
             for frame in 0..<frameCount {
                 var sum: Float = 0
                 for channel in 0..<channelCount {
-                    sum += Float(channels[channel][frame]) / Float(Int32.max)
+                    sum += Float(channels[channel][frame * stride]) / Float(Int32.max)
                 }
                 destination[frame] = sum / Float(channelCount)
             }
         } else {
-            // `mutableAudioBufferList` is available on every supported SDK, while
-            // `audioBufferList` changed its type in the iOS 26 SDK.
-            let buffers = buffer.mutableAudioBufferList
-            guard let rawData = buffers[0].mData else { return nil }
-            let channelCount = Int(buffer.format.channelCount)
-
-            switch buffer.format.commonFormat {
-            case .pcmFormatFloat32:
-                let interleaved = rawData.assumingMemoryBound(to: Float.self)
-                for frame in 0..<frameCount {
-                    var sum: Float = 0
-                    for channel in 0..<channelCount {
-                        sum += interleaved[frame * channelCount + channel]
-                    }
-                    destination[frame] = sum / Float(channelCount)
-                }
-            case .pcmFormatInt16:
-                let interleaved = rawData.assumingMemoryBound(to: Int16.self)
-                for frame in 0..<frameCount {
-                    var sum: Float = 0
-                    for channel in 0..<channelCount {
-                        sum += Float(interleaved[frame * channelCount + channel]) / Float(Int16.max)
-                    }
-                    destination[frame] = sum / Float(channelCount)
-                }
-            case .pcmFormatInt32:
-                let interleaved = rawData.assumingMemoryBound(to: Int32.self)
-                for frame in 0..<frameCount {
-                    var sum: Float = 0
-                    for channel in 0..<channelCount {
-                        sum += Float(interleaved[frame * channelCount + channel]) / Float(Int32.max)
-                    }
-                    destination[frame] = sum / Float(channelCount)
-                }
-            default:
-                return nil
-            }
+            // The engine always hands the tap a 32-bit float buffer, so the
+            // branches above cover the hardware path. Any other sample format
+            // is dropped rather than misread.
+            Logger(subsystem: "com.vocalcoach.performance", category: "AudioAnalyzerEngine")
+                .error("Unsupported input format: \(String(describing: buffer.format), privacy: .public)")
+            return nil
         }
 
         output.frameLength = AVAudioFrameCount(frameCount)

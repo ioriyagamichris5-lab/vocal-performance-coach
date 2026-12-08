@@ -42,13 +42,17 @@ final class SpectralTiltAnalyzer {
         self.halfSize = fftSize / 2
         self.log2n = vDSP_Length(UInt32(fftSize.trailingZeroBitCount))
         self.fftSetup = vDSP_create_fftsetup(log2n, FFTRadix(kFFTRadix2))!
+        // The symmetric (denormalised) Hann window:
+        //     w[i] = 0.5 - 0.5 * cos(2 * pi * i / (N - 1))
+        // It is computed here instead of with `vDSP_hann_window` because the
+        // Swift overlay changed the flag parameter of that function between
+        // SDKs (OptionSet in older SDKs, Int32 in newer ones).
         var window = [Float](repeating: 0, count: fftSize)
-#if compiler(>=6.2)
-        // The iOS 26 SDK changed the flag parameter of `vDSP_hann_window` to Int32.
-        vDSP_hann_window(&window, vDSP_Length(fftSize), Int32(vDSP_HANN_DENORM))
-#else
-        vDSP_hann_window(&window, vDSP_Length(fftSize), vDSP_HANN_DENORM)
-#endif
+        let denominator = Double(max(fftSize - 1, 1))
+        for index in 0..<fftSize {
+            let phase = 2 * Double.pi * Double(index) / denominator
+            window[index] = Float(0.5 - 0.5 * cos(phase))
+        }
         self.hannWindow = window
         self.windowedInput = [Float](repeating: 0, count: fftSize)
         self.complexInput = [DSPComplex](
