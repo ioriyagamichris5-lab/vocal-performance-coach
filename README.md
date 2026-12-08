@@ -1,5 +1,7 @@
 # Vocal Performance Coach
 
+[![iOS Build](https://github.com/ioriyagamichris5-lab/vocal-performance-coach/actions/workflows/ios-build.yml/badge.svg)](https://github.com/ioriyagamichris5-lab/vocal-performance-coach/actions/workflows/ios-build.yml)
+
 A native iOS 17+ SwiftUI application for real-time vocal and recitation coaching. It records uncompressed WAV audio locally, detects pitch instability, high-note strain, verse-end rushing, and short breath pauses, then provides a timestamped post-session review.
 
 ## Project tree
@@ -46,6 +48,8 @@ VocalCoach/
 │       ├── Assets.xcassets/
 │       ├── Info.plist
 │       └── PrivacyInfo.xcprivacy
+├── .github/workflows/ios-build.yml
+├── scripts/check_localization.py
 └── README.md
 ```
 
@@ -80,6 +84,28 @@ Command-line simulator build example:
 ```bash
 xcodebuild -project VocalCoach.xcodeproj -scheme VocalCoach \
   -sdk iphonesimulator -configuration Debug build
+```
+
+## Continuous integration
+
+`.github/workflows/ios-build.yml` builds the app on every push with two
+toolchains so both rendering paths stay working:
+
+| Job | Toolchain | SDK | Code path |
+| --- | --- | --- | --- |
+| `Build · Xcode 16` | Swift 6.1.2 | iOS 18.5 | `.ultraThinMaterial` fallback |
+| `Build · Xcode 26` | Swift 6.2.4 | iOS 26.2 | native `glassEffect` / `GlassEffectContainer` |
+
+Each job compiles for the iOS Simulator without code signing, asserts that
+`ar.lproj`, `en.lproj` and `de.lproj` plus `PrivacyInfo.xcprivacy` made it into
+the bundle, and uploads the `.app` as a build artifact. A third job runs
+`scripts/check_localization.py`, which fails if any `Strings.Key` is missing
+from one of the three languages.
+
+Run the localization check locally with:
+
+```bash
+python scripts/check_localization.py
 ```
 
 ## Required Info.plist entries
