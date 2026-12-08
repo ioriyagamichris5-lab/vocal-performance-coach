@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: List installed Xcodes
         run: ls -1 /Applications | grep -i xcode || true
@@ -71,7 +71,7 @@ jobs:
           echo "ok: PrivacyInfo.xcprivacy"
 
       - name: Upload app bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: VocalCoach-xcode${{ matrix.xcode }}
           path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/VocalCoach.app
@@ -82,10 +82,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
