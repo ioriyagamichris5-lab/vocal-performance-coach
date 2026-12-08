@@ -77,6 +77,78 @@ jobs:
           path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/VocalCoach.app
           if-no-files-found: error
 
+  ipa:
+    name: Unsigned device IPA
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "26"
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          echo "iOS SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
+
+      - name: Build (arm64 device, no signing)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project VocalCoach.xcodeproj \
+            -scheme VocalCoach \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedDataDevice" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            build 2>&1 | tee "$RUNNER_TEMP/build-device.log"
+
+      - name: Verify the device bundle
+        run: |
+          APP="$RUNNER_TEMP/DerivedDataDevice/Build/Products/Release-iphoneos/VocalCoach.app"
+          test -d "$APP" || { echo "device app bundle missing"; exit 1; }
+          echo "architecture: $(lipo -archs "$APP/VocalCoach")"
+          lipo -archs "$APP/VocalCoach" | grep -qx arm64 || { echo "expected an arm64 device binary"; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
+          for lang in ar en de; do
+            test -f "$APP/$lang.lproj/InfoPlist.strings" || { echo "missing $lang.lproj/InfoPlist.strings"; exit 1; }
+          done
+          echo "ok: arm64 device bundle with all localizations"
+
+      - name: Package the unsigned IPA
+        run: |
+          APP="$RUNNER_TEMP/DerivedDataDevice/Build/Products/Release-iphoneos/VocalCoach.app"
+          STAGE="$RUNNER_TEMP/ipa"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/Payload"
+          cp -R "$APP" "$STAGE/Payload/"
+          # A partially signed bundle cannot be re-signed, so make sure the
+          # build produced no signature at all.
+          rm -rf "$STAGE/Payload/VocalCoach.app/_CodeSignature"
+          cd "$STAGE"
+          zip -qry "$RUNNER_TEMP/VocalCoach-unsigned.ipa" Payload
+          cd "$RUNNER_TEMP"
+          unzip -l "$RUNNER_TEMP/VocalCoach-unsigned.ipa" | head -20
+          echo "created $(du -h "$RUNNER_TEMP/VocalCoach-unsigned.ipa" | cut -f1) IPA"
+
+      - name: Upload the IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: VocalCoach-unsigned-ipa
+          path: ${{ runner.temp }}/VocalCoach-unsigned.ipa
+          if-no-files-found: error
+
   localization:
     name: Localization parity
     runs-on: ubuntu-latest
